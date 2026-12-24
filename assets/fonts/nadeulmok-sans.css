@@ -1,0 +1,5 @@
+/* 나들목체 (SIL OFL, OFL.txt 참고). 이 페이지에서 쓰는 굵기 4개만 둡니다. */
+@font-face{font-family:"Nadeulmok Sans";font-weight:400;font-style:normal;font-display:swap;src:url("woff2/NadeulmokSans-Regular.woff2") format("woff2")}
+@font-face{font-family:"Nadeulmok Sans";font-weight:500;font-style:normal;font-display:swap;src:url("woff2/NadeulmokSans-Medium.woff2") format("woff2")}
+@font-face{font-family:"Nadeulmok Sans";font-weight:700;font-style:normal;font-display:swap;src:url("woff2/NadeulmokSans-Bold.woff2") format("woff2")}
+@font-face{font-family:"Nadeulmok Sans";font-weight:800;font-style:normal;font-display:swap;src:url("woff2/NadeulmokSans-ExtraBold.woff2") format("woff2")}

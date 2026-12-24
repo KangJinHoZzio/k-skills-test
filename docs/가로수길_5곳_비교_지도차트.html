@@ -1,76 +1,98 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>가로수길 후보 5곳 비교 — 지도·차트</title>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가로수길 후보 5곳 비교 · 나들목</title>
+<meta name="description" content="나들목 팝업스토어 후보 건물 5곳을 지도, 표, 차트로 비교한 자료예요.">
+<meta property="og:title" content="가로수길 후보 5곳 비교 · 나들목">
+<meta property="og:description" content="나들목 팝업스토어 후보 건물 5곳을 지도, 표, 차트로 비교한 자료예요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1A283C">
+<link rel="icon" href="../assets/images/logo-mark.svg">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>
-:root{--bg:#faf9f7;--card:#fff;--ink:#1f2328;--mute:#6b7280;--line:#e5e1da;--acc:#1d5fd1;--acc2:#e07a1f;--ok:#e8f3ea;--warn:#fff6e0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
-main{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
-h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:34px 0 10px}
-.sub{color:var(--mute);margin:0 0 16px}.tiny{color:var(--mute);font-size:12px}
-.notice{background:var(--warn);border:1px solid #ecd9a0;border-radius:8px;padding:10px 14px;margin:12px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
-.wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:820px}
-th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-thead th{background:#f3f1ec;font-size:13px;white-space:nowrap}
-tbody tr:last-child td{border-bottom:0}.num{text-align:right;font-variant-numeric:tabular-nums}
-.badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:700;margin-right:6px}
-.na{color:#b45309}.best{background:var(--ok)}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:12px;color:var(--mute);margin:1px 2px 1px 0;background:#fff}
-#lmap,#kmap{height:440px;border-radius:8px;border:1px solid var(--line)}#kmap{display:none}
-.mapbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
-.mapbar input{padding:6px 8px;border:1px solid var(--line);border-radius:6px;width:260px;font:inherit}
-button{padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;cursor:pointer}button:hover{border-color:var(--acc)}
-.pin{width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.grid2{grid-template-columns:1fr}}
-svg text{font-family:inherit}.bar{display:grid;grid-template-columns:130px 1fr 74px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
-.bar .tr{background:#eee9e1;border-radius:4px;height:16px;position:relative}.bar .f{height:100%;border-radius:4px;background:var(--acc)}
-.bar .f.hi{background:var(--acc2)}.bar .v{text-align:right;font-variant-numeric:tabular-nums}
-.gh{margin:8px 0 2px;font-size:13px;font-weight:600}.leg{font-size:12px;color:var(--mute);margin:4px 0}
-.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:baseline}
-ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
-</style></head><body><main>
-<h1>가로수길 후보 5곳 비교 — 지도 · 차트</h1>
-<p class="sub">현재까지 확보한 정보 기준 · 작성일 2026-12-21 · 월 임대료와 건축물대장은 <b>미확인</b></p>
-<div class="notice">임대료(국토부 상업 실거래, 당근부동산)와 건축물대장(용도·면적)은 조회 서버 장애로 가져오지 못해 비워 두었습니다. 확인된 값은 <b>위치, 가까운 지하철역, 핫스팟 유동인구, 갤러리 밀집도</b>뿐입니다.</div>
+<link rel="stylesheet" href="../assets/css/tokens.css?v=20261224">
+<link rel="stylesheet" href="../assets/css/base.css?v=20261224">
+<link rel="stylesheet" href="../assets/css/page.css?v=20261224">
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="demo-flag">2026-12-21에 조사한 자료예요. 월 임대료와 건축물대장은 미확인이에요.</div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="나들목 팝업스토어 홈"><img src="../assets/images/logo-mark.svg" alt="" width="30" height="30">나들목</a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="../index.html#about" data-nav="about">소개</a>
+      <a href="../index.html#program" data-nav="program">프로그램</a>
+      <a href="../index.html#place" data-nav="place">오시는 길</a>
+      <a href="../docs/%EA%B0%80%EB%A1%9C%EC%88%98%EA%B8%B8_5%EA%B3%B3_%EB%B9%84%EA%B5%90_%EC%A7%80%EB%8F%84%EC%B0%A8%ED%8A%B8.html" data-nav="cmp" class="on" aria-current="page">비교표·지도·차트</a>
+      <a href="../docs/%EA%B0%80%EB%A1%9C%EC%88%98%EA%B8%B8_%ED%9B%84%EB%B3%B4%EB%B9%84%EA%B5%90.html" data-nav="sheet">임대료·대장 입력표</a>
+    </nav>
+    <div class="top-right"><a class="btn sm" href="../index.html#join">소식 보기</a></div>
+  </div>
+</header>
 
-<h2>1. 위치 지도 (카카오맵)</h2>
-<div class="card">
- <div id="lmap"></div><div id="kmap"></div>
- <div class="mapbar">
-  <input id="key" type="text" placeholder="카카오 JavaScript 키"><button id="bk">카카오맵으로 보기</button><button id="bl">키 없이 보기(OpenStreetMap)</button>
-  <span id="msg" class="tiny"></span>
- </div>
- <div class="tiny">카카오맵은 JavaScript 키를 입력하면 표시됩니다(키는 이 브라우저에만 저장, 저장돼 있으면 열 때 자동 표시). 키가 없을 때는 OpenStreetMap 지도에 같은 위치를 찍어 둡니다. 카카오맵 SDK는 JavaScript 키가 필요하고, 카카오 개발자 콘솔에서 이 페이지를 연 주소(웹 도메인)를 등록해야 동작합니다. 파일을 그냥 더블클릭해서 연 상태(file://)에서는 동작하지 않을 수 있습니다. 아래 표의 "카카오맵" 링크는 키 없이 각 위치를 바로 엽니다.</div>
-</div>
+<main id="main" class="wrap">
+<h1 class="page-title">가로수길 후보 5곳 비교</h1>
+<p class="muted">작성일 2026-12-21, 그때까지 확보한 정보 기준이에요.</p>
+<div class="notice">임대료(국토부 상업 실거래, 당근부동산)와 건축물대장(용도·면적)은 조회 서버 장애로 가져오지 못해 비워 두었어요. 확인된 값은 <b>위치, 가까운 지하철역, 핫스팟 유동인구, 갤러리 밀집도</b>뿐이에요.</div>
 
-<h2>2. 비교표</h2>
-<div class="card wrap"><table><thead><tr>
-<th>#</th><th>건물</th><th>입점 점포</th><th>가장 가까운 역</th><th class="num">직선거리</th><th class="num">도보 추정</th><th class="num">1km 내 역·노선</th><th>유동인구(핫스팟)</th><th>월 임대료</th><th>건축물대장</th><th>위치</th></tr></thead><tbody id="tb"></tbody></table></div>
-<p class="tiny">도보 추정 = 직선거리 × 1.3 ÷ 분당 80m. 실제 보행 경로와 다릅니다. "1km 내 역·노선"은 같은 역의 다른 노선(신사역 3호선과 신분당선)을 각각 셉니다.</p>
+<section class="section">
+  <h2>위치 지도</h2>
+  <div class="card pad">
+    <div id="lmap" class="map"></div><div id="kmap" class="map"></div>
+    <div class="fields map-tools">
+      <div class="grow"><label class="f" for="key">카카오 JavaScript 키 (선택)</label><input class="in key" id="key" type="text" autocomplete="off"></div>
+      <div class="row"><button class="btn" id="bk" type="button">카카오맵으로 보기</button><button class="btn" id="bl" type="button">키 없이 보기</button></div>
+    </div>
+    <p id="msg" class="note" role="status"></p>
+    <p class="note">키가 없으면 OpenStreetMap 지도에 같은 위치를 보여 줘요. 키를 입력하면 카카오맵으로 바뀌고, 키는 이 브라우저에만 저장돼요. 카카오 개발자 콘솔에 이 페이지 주소(웹 도메인)를 등록한 키여야 해요. 아래 표의 카카오맵 링크는 키 없이 바로 열려요.</p>
+  </div>
+</section>
 
-<h2>3. 차트</h2>
-<div class="grid2">
- <div class="card"><b>5곳의 가장 가까운 지하철역 직선거리 (m)</b><div class="tiny">짧을수록 유리 · 주황 = 가장 가까움</div><div id="c1"></div></div>
- <div class="card"><b>5곳의 역별 직선거리 (m)</b><div class="tiny">조회된 가까운 역 기준</div><div id="c2"></div><div class="leg" id="c2leg"></div></div>
- <div class="card"><b>강남 핫스팟 실시간 추정 인구 (명)</b><div class="tiny">2026-12-21 15:55 · 구간 중간값 · 가로수길 강조 · 통신 신호 기반 추계치</div><div id="c3"></div></div>
- <div class="card"><b>강남구 동별 갤러리·화랑·화방·미술 상호 수 (곳)</b><div class="tiny">상가업소 스냅샷 · 신사동 강조</div><div id="c4"></div></div>
-</div>
+<section class="section">
+  <h2>비교표</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="후보 5곳 비교표, 옆으로 넘겨 볼 수 있어요"><table class="t wide"><thead><tr>
+  <th>번호</th><th>건물</th><th>입점 점포</th><th>가장 가까운 역</th><th class="num">직선거리</th><th class="num">도보 추정</th><th class="num">1km 내 역·노선</th><th>유동인구(핫스팟)</th><th>월 임대료</th><th>건축물대장</th><th>위치</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="note">도보 추정은 직선거리 × 1.3 ÷ 분당 80m로 계산해서 실제 보행 경로와 달라요. "1km 내 역·노선"은 같은 역의 다른 노선(신사역 3호선과 신분당선)을 각각 세요.</p>
+</section>
 
-<h2>4. 핫스팟 시간대별 유동인구</h2>
-<div class="card"><div class="tiny" id="c5note"></div><div id="c5" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:8px"></div><div class="tiny">선 = 추정 인구 구간의 중간값, 음영 = 최소~최대 구간. 가로수길 강조. 서울시 실시간 도시데이터를 30분마다 조회해 쌓은 값이라, 수집을 시작한 15:55 이전 시간대는 비어 있습니다.</div></div>
+<section class="section">
+  <h2>차트로 비교</h2>
+  <div class="grid two">
+    <div class="card pad"><h3>가장 가까운 지하철역까지 직선거리 (m)</h3><div class="sub-line">짧을수록 유리해요. 코랄색이 가장 가까운 곳이에요.</div><div id="c1" class="chart"></div></div>
+    <div class="card pad"><h3>역별 직선거리 (m)</h3><div class="sub-line">조회된 가까운 역 기준이에요.</div><div id="c2" class="chart"></div><div class="legend" id="c2leg"></div></div>
+    <div class="card pad"><h3>강남 핫스팟 실시간 추정 인구 (명)</h3><div class="sub-line">2026-12-21 15:55, 구간 중간값이에요. 통신 신호로 추정한 값이고, 코랄색이 가로수길이에요.</div><div id="c3" class="chart"></div></div>
+    <div class="card pad"><h3>강남구 동별 갤러리·화랑·화방·미술 상호 수 (곳)</h3><div class="sub-line">상가업소 자료 기준이에요. 코랄색이 신사동이에요.</div><div id="c4" class="chart"></div></div>
+  </div>
+</section>
 
-<h2>5. 읽는 방법과 한계</h2>
-<ul>
-<li><b>교통</b>: 다섯 곳의 최근접 역 거리는 578~685m로 차이가 작습니다. 이 기준만으로는 우열을 가리기 어렵습니다. 도산대로17길 31이 가장 가깝고(신사역 578m) 가로수길 73이 가장 멉니다(압구정역 685m).</li>
-<li><b>이동인구</b>: 건물 단위 유동인구 데이터는 없습니다. 서울시 실시간 도시데이터는 핫스팟 단위로만 제공되어, 다섯 곳 모두 같은 <b>가로수길 핫스팟(약 29,000명, 17:00 기준)</b>에 속한 것으로 봅니다. 다른 핫스팟(압구정로데오역 약 1.7km, 신논현역 약 2km)은 건물에서 멀어 영향권으로 보기 어렵습니다. 건물 간 차이는 현장에서 시간대별로 직접 세어야 합니다.</li>
-<li><b>시간대</b>: 15:55와 17:00 두 시점만 조회했습니다. 가로수길은 같은 약 29,000명이고, 강남역은 83,000명에서 75,000명으로, 압구정로데오는 31,000명에서 27,000명으로 줄었습니다. 주말·저녁 패턴은 추가 조회가 필요합니다.</li>
-<li><b>갤러리 밀집</b>: 신사동은 35곳으로 압구정동(83곳)과 청담동(59곳)보다 적어 경쟁이 덜하지만, 아트 목적 방문객 풀도 작을 수 있습니다. 상호 키워드 기준이라 실제 업종과 다른 점포가 섞여 있습니다.</li>
-<li><b>미확인</b>: 월 임대료, 보증금, 건축물 용도, 호실 면적, 위반건축물 여부, 공실 여부. 세움터와 중개사 확인 후 이전의 입력용 표(가로수길_후보비교.html)에 채우세요.</li>
-</ul>
-<p class="tiny">출처: 서울 실시간 도시데이터 · 소상공인시장진흥공단 상가업소 정보 · Kakao Local API · OpenStreetMap contributors</p>
+<section class="section">
+  <h2>핫스팟 시간대별 유동인구</h2>
+  <div class="card pad"><div class="sub-line" id="c5note"></div><div id="c5" class="chart multi"></div><p class="note">선은 추정 인구 구간의 중간값, 옅은 면은 최소에서 최대까지의 구간이에요. 코랄색이 가로수길이에요. 수집을 시작한 15:55 이전 시간대는 비어 있어요.</p></div>
+</section>
 
+<section class="section">
+  <h2>읽는 방법과 한계</h2>
+  <div class="card pad"><ul class="plain">
+  <li><b>교통</b>: 다섯 곳의 가장 가까운 역 거리는 578~685m로 차이가 작아서, 이 기준만으로는 우열을 가리기 어려워요. 도산대로17길 31이 가장 가깝고(신사역 578m) 가로수길 73이 가장 멀어요(압구정역 685m).</li>
+  <li><b>이동인구</b>: 건물 단위 유동인구 데이터는 없어요. 서울시 실시간 도시데이터는 핫스팟 단위로만 제공돼서, 다섯 곳 모두 같은 <b>가로수길 핫스팟(약 29,000명, 17:00 기준)</b>에 속한 것으로 봤어요. 다른 핫스팟(압구정로데오역 약 1.7km, 신논현역 약 2km)은 건물에서 멀어 영향권으로 보기 어려워요. 건물 간 차이는 현장에서 시간대별로 직접 세어야 해요.</li>
+  <li><b>시간대</b>: 15:55와 17:00 두 시점만 조회했어요. 가로수길은 같은 약 29,000명이고, 강남역은 83,000명에서 75,000명으로, 압구정로데오는 31,000명에서 27,000명으로 줄었어요. 주말과 저녁 패턴은 추가 조회가 필요해요.</li>
+  <li><b>갤러리 밀집</b>: 신사동은 35곳으로 압구정동(83곳)과 청담동(59곳)보다 적어 경쟁이 덜하지만, 아트 목적 방문객도 적을 수 있어요. 상호 키워드 기준이라 실제 업종과 다른 점포가 섞여 있어요.</li>
+  <li><b>미확인</b>: 월 임대료, 보증금, 건축물 용도, 호실 면적, 위반건축물 여부, 공실 여부예요. 세움터와 중개사에게 확인한 뒤 <a class="txt-link" href="../docs/%EA%B0%80%EB%A1%9C%EC%88%98%EA%B8%B8_%ED%9B%84%EB%B3%B4%EB%B9%84%EA%B5%90.html">임대료·대장 입력표</a>에 채워 주세요.</li>
+  </ul></div>
+  <p class="note">출처: 서울 실시간 도시데이터, 소상공인시장진흥공단 상가업소 정보, Kakao Local API, OpenStreetMap contributors</p>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap foot-top"><b class="foot-brand">나들목 팝업스토어</b><span>일정과 장소는 확정 전이라 바뀔 수 있어요.</span></div></footer>
+<nav class="bottomtab" aria-label="하단 메뉴">
+  <a href="../index.html#about" data-nav="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fl" d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1V19c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z"/><path d="M12 6.5V20"/></svg>소개</a>
+  <a href="../index.html#program" data-nav="program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="fl" x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>프로그램</a>
+  <a href="../index.html#place" data-nav="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fl" d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>오시는 길</a>
+  <a href="../docs/%EA%B0%80%EB%A1%9C%EC%88%98%EA%B8%B8_5%EA%B3%B3_%EB%B9%84%EA%B5%90_%EC%A7%80%EB%8F%84%EC%B0%A8%ED%8A%B8.html" data-nav="cmp" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path class="fl" d="M6 20v-7h3v7M11 20V5h3v15M16 20V10h3v10"/></svg>비교 자료</a>
+  <a href="../docs/%EA%B0%80%EB%A1%9C%EC%88%98%EA%B8%B8_%ED%9B%84%EB%B3%B4%EB%B9%84%EA%B5%90.html" data-nav="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="fl" x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg>입력표</a>
+</nav>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script>
@@ -85,41 +107,46 @@ const tb=document.getElementById("tb");
 const near=B.map(b=>b.stations[0][1]),minD=Math.min(...near);
 B.forEach(b=>{const s=b.stations,n=s[0],c=s.filter(x=>x[1]<=1000).length;
  const tr=document.createElement("tr");if(n[1]===minD)tr.className="best";
- tr.innerHTML=`<td><span class="badge">${b.n}</span></td><td><b>${b.label}</b><div class="tiny">신사동 ${b.jibun.replace("신사동 ","")} · ${b.zone}</div></td><td>${b.tenant}</td>
- <td><b>${n[0]}</b><div>${s.slice(1,3).map(x=>`<span class="pill">${x[0]} ${x[1]}m</span>`).join("")}</div></td>
+ tr.innerHTML=`<td><span class="no">${b.n}</span></td><td><b>${b.label}</b><div class="sub-line">신사동 ${b.jibun.replace("신사동 ","")} · ${b.zone}</div></td><td>${b.tenant}</td>
+ <td><b class="nw">${n[0]}</b>${n[1]===minD?` <span class="badge green">가장 가까움</span>`:""}${s.slice(1,3).map(x=>`<div class="sub-line nw">${x[0]} ${x[1]}m</div>`).join("")}</td>
  <td class="num">${f(n[1])}m</td><td class="num">약 ${walk(n[1])}분</td><td class="num">${c}개</td>
- <td><b>가로수길 28,000~30,000명</b><div class="tiny">17:00 · 보통 · 핫스팟 단위 값</div><div class="tiny">가로수길 기준점 ${hv(b,REF.g)}m · 로데오역 ${(hv(b,REF.r)/1000).toFixed(1)}km · 신논현역 ${(hv(b,REF.s)/1000).toFixed(1)}km</div></td>
- <td class="na">미확인</td><td class="na">미확인</td><td><a href="${kl(b)}" target="_blank" rel="noopener">카카오맵</a></td>`;tb.appendChild(tr)});
-// charts (D3 v7)
-const BLUE="#1d5fd1",ORG="#e07a1f",GRY="#8b94a3";
-function hbar(id,data,{unit="",hi=()=>false,w=520}){
+ <td><b>가로수길 28,000~30,000명</b><div class="sub-line">17:00 · 보통 · 핫스팟 단위 값</div><div class="sub-line">가로수길 기준점 ${hv(b,REF.g)}m · 로데오역 ${(hv(b,REF.r)/1000).toFixed(1)}km · 신논현역 ${(hv(b,REF.s)/1000).toFixed(1)}km</div></td>
+ <td><span class="badge">미확인</span></td><td><span class="badge">미확인</span></td><td><a href="${kl(b)}" target="_blank" rel="noopener" class="txt-link" aria-label="${b.label} 카카오맵에서 보기">카카오맵</a></td>`;tb.appendChild(tr)});
+// 차트 (D3 v7). 실제 폭에 맞춰 그려서 휴대폰에서도 글자가 작아지지 않게 합니다.
+const width=el=>Math.max(240,Math.floor(el.getBoundingClientRect().width));
+const newSvg=(el,w,h,label)=>d3.select(el).append("svg").attr("viewBox",[0,0,w,h]).attr("role","img").attr("aria-label",label);
+function hbar(id,data,{unit="",hi=()=>false,label=""}){
  const el=document.getElementById(id);el.innerHTML="";
- const m={top:24,right:64,bottom:6,left:150},bh=26,h=m.top+m.bottom+bh*data.length;
- const x=d3.scaleLinear([0,d3.max(data,d=>d[1])],[m.left,w-m.right]);
- const y=d3.scaleBand(data.map(d=>d[0]),[m.top,h-m.bottom]).padding(.18);
- const svg=d3.select(el).append("svg").attr("viewBox",[0,0,w,h]).attr("width","100%").style("height","auto");
- svg.append("g").attr("transform",`translate(0,${m.top})`).call(d3.axisTop(x).ticks(4).tickSize(-(h-m.top-m.bottom)).tickFormat(d3.format("~s")))
-  .call(g=>g.select(".domain").remove()).call(g=>g.selectAll(".tick line").attr("stroke","#e5e1da")).call(g=>g.selectAll("text").attr("fill","#6b7280").attr("font-size",11));
- svg.append("g").selectAll("rect").data(data).join("rect").attr("x",x(0)).attr("y",d=>y(d[0])).attr("width",d=>x(d[1])-x(0)).attr("height",y.bandwidth()).attr("rx",2).attr("fill",d=>hi(d)?ORG:BLUE);
- svg.append("g").selectAll("text.l").data(data).join("text").attr("x",m.left-8).attr("y",d=>y(d[0])+y.bandwidth()/2).attr("dy","0.35em").attr("text-anchor","end").attr("font-size",12).attr("fill","#1f2328").text(d=>d[0]);
- svg.append("g").selectAll("text.v").data(data).join("text").attr("x",d=>x(d[1])+5).attr("y",d=>y(d[0])+y.bandwidth()/2).attr("dy","0.35em").attr("font-size",12).attr("fill","#1f2328").text(d=>d3.format(",")(d[1])+unit);
+ const w=width(el),narrow=w<460,left=narrow?0:184,right=68,rh=narrow?46:30,bar=16,h=rh*data.length;
+ const x=d3.scaleLinear([0,d3.max(data,d=>d[1])],[0,w-left-right]);
+ const g=newSvg(el,w,h,label+": "+data.map(d=>d[0]+" "+f(d[1])+unit).join(", ")).selectAll("g").data(data).join("g").attr("transform",(d,i)=>`translate(0,${i*rh})`);
+ const by=narrow?24:(rh-bar)/2,ty=by+bar/2;
+ g.append("rect").attr("x",left).attr("y",by).attr("width",d=>x(d[1])).attr("height",bar).attr("rx",4).attr("class",d=>hi(d)?"c-hi":"c-base");
+ g.append("text").attr("x",narrow?0:left-10).attr("y",narrow?15:ty).attr("dy",narrow?null:"0.35em").attr("text-anchor",narrow?"start":"end").attr("class",d=>hi(d)?"hi-t":null).text(d=>d[0]);
+ g.append("text").attr("x",d=>left+x(d[1])+6).attr("y",ty).attr("dy","0.35em").attr("class",d=>hi(d)?"hi-t":null).text(d=>f(d[1])+unit);
 }
-hbar("c1",B.map(b=>[`${b.n}. ${b.label}`,b.stations[0][1]]).sort((a,b)=>a[1]-b[1]),{unit:"m",hi:d=>d[1]===minD});
-// Cleveland dot plot
-(function(){const names=["신사역 3호선","압구정역 3호선","학동역 7호선","논현역 7호선"],cols=["#1d5fd1","#e07a1f","#2e8b57","#8b5cf6"];
- const el=document.getElementById("c2");el.innerHTML="";const w=520,m={top:26,right:20,bottom:6,left:130},rh=34,h=m.top+m.bottom+rh*B.length;
- const rows=B.map(b=>({k:`${b.n}. ${b.label}`,v:names.map((n,i)=>{const s=b.stations.find(x=>x[0]===n);return s?{n,d:s[1],c:cols[i]}:null}).filter(Boolean)}));
- const x=d3.scaleLinear([400,d3.max(rows,r=>d3.max(r.v,d=>d.d))+40],[m.left,w-m.right]);
- const y=d3.scalePoint(rows.map(r=>r.k),[m.top+rh/2,h-m.bottom-rh/2]);
- const svg=d3.select(el).append("svg").attr("viewBox",[0,0,w,h]).attr("width","100%").style("height","auto");
- svg.append("g").attr("transform",`translate(0,${m.top})`).call(d3.axisTop(x).ticks(5).tickSize(-(h-m.top-m.bottom)).tickFormat(d=>d+"m")).call(g=>g.select(".domain").remove()).call(g=>g.selectAll(".tick line").attr("stroke","#e5e1da")).call(g=>g.selectAll("text").attr("fill","#6b7280").attr("font-size",11));
- const g=svg.append("g").selectAll("g").data(rows).join("g").attr("transform",r=>`translate(0,${y(r.k)})`);
- g.append("line").attr("x1",r=>x(d3.min(r.v,d=>d.d))).attr("x2",r=>x(d3.max(r.v,d=>d.d))).attr("stroke","#c9c3b8").attr("stroke-width",2);
- g.append("text").attr("x",m.left-8).attr("text-anchor","end").attr("dy","0.35em").attr("font-size",12).text(r=>r.k);
- g.selectAll("circle").data(r=>r.v).join("circle").attr("cx",d=>x(d.d)).attr("r",6).attr("fill",d=>d.c).attr("stroke","#fff").append("title").text(d=>`${d.n} ${d.d}m`);
- document.getElementById("c2leg").innerHTML=names.map((n,k)=>`<span class="sw" style="background:${cols[k]}"></span>${n}`).join("");})();
-hbar("c3",HOT.map(h=>[h[0]+" ("+h[2]+")",h[1]]),{unit:"",hi:d=>d[0].startsWith("가로수길")});
-hbar("c4",GAL,{unit:"곳",hi:d=>d[0]==="신사동"});
+const SHAPES=[d3.symbolCircle,d3.symbolSquare,d3.symbolTriangle,d3.symbolDiamond];
+const mark=i=>d3.symbol(SHAPES[i],110)();
+function dots(){
+ const names=["신사역 3호선","압구정역 3호선","학동역 7호선","논현역 7호선"];
+ const el=document.getElementById("c2");el.innerHTML="";
+ const w=width(el),narrow=w<460,left=narrow?18:150,top=26,rh=narrow?48:36,h=top+rh*B.length+4;
+ const rows=B.map(b=>({k:`${b.n}. ${b.label}`,v:names.map((n,i)=>{const s=b.stations.find(x=>x[0]===n);return s?{n,i,d:s[1]}:null}).filter(Boolean)}));
+ const x=d3.scaleLinear([400,d3.max(rows,r=>d3.max(r.v,d=>d.d))+40],[left,w-18]);
+ const svg=newSvg(el,w,h,"역별 직선거리: "+rows.map(r=>r.k+" "+r.v.map(d=>d.n+" "+d.d+"m").join(" ")).join(", "));
+ svg.append("g").attr("class","ax").attr("transform",`translate(0,${top})`).call(d3.axisTop(x).ticks(narrow?4:5).tickSize(-(h-top)).tickFormat(d=>d+"m")).call(g=>g.select(".domain").remove());
+ const g=svg.append("g").selectAll("g").data(rows).join("g").attr("transform",(r,i)=>`translate(0,${top+i*rh+(narrow?33:rh/2)})`);
+ g.append("line").attr("class","guide").attr("x1",r=>x(d3.min(r.v,d=>d.d))).attr("x2",r=>x(d3.max(r.v,d=>d.d)));
+ g.append("text").attr("x",narrow?0:left-14).attr("y",narrow?-14:0).attr("dy",narrow?null:"0.35em").attr("text-anchor",narrow?"start":"end").text(r=>r.k);
+ g.selectAll("path").data(r=>r.v).join("path").attr("transform",d=>`translate(${x(d.d)},0)`).attr("d",d=>mark(d.i)).attr("class",d=>"s"+d.i).append("title").text(d=>`${d.n} ${d.d}m`);
+ document.getElementById("c2leg").innerHTML=names.map((n,i)=>`<span><svg viewBox="-9 -9 18 18" aria-hidden="true"><path class="s${i}" d="${mark(i)}"/></svg>${n}</span>`).join("");
+}
+function drawBars(){
+ hbar("c1",B.map(b=>[`${b.n}. ${b.label}`,b.stations[0][1]]).sort((a,b)=>a[1]-b[1]),{unit:"m",hi:d=>d[1]===minD,label:"가장 가까운 역까지 직선거리"});
+ dots();
+ hbar("c3",HOT.map(h=>[h[0]+" ("+h[2]+")",h[1]]),{unit:"명",hi:d=>d[0].startsWith("가로수길"),label:"핫스팟 추정 인구"});
+ hbar("c4",GAL,{unit:"곳",hi:d=>d[0]==="신사동",label:"동별 미술 관련 상호 수"});
+}
 
 const SEEDLOG=[["15:55","강남역",82000,84000],["15:55","압구정로데오거리",30000,32000],["15:55","신논현역·논현역",12000,14000],["15:55","청담동 명품거리",5500,6000],["15:55","가로수길",28000,30000],["17:00","강남역",74000,76000],["17:00","압구정로데오거리",26000,28000],["17:00","신논현역·논현역",12000,14000],["17:00","청담동 명품거리",5500,6000],["17:00","가로수길",28000,30000]].map(r=>({t:"2026-12-21 "+r[0],area:r[1],min:r[2],max:r[3]}));
 const AREAS=["가로수길","압구정로데오거리","신논현역·논현역","청담동 명품거리","강남역"];
@@ -127,49 +154,56 @@ const parse=d3.timeParse("%Y-%m-%d %H:%M");
 function drawTime(log){
  const el=document.getElementById("c5");el.innerHTML="";
  const rows=log.map(r=>({...r,d:parse(r.t)})).filter(r=>r.d);
- const last=d3.max(rows,r=>r.d);const day=d3.timeFormat("%Y-%m-%d")(last);const today=rows.filter(r=>d3.timeFormat("%Y-%m-%d")(r.d)===day);
- const t0=parse(day+" 09:00"),t1=parse(day+" 24:00")||new Date(+parse(day+" 23:59")+60000);
+ const last=d3.max(rows,r=>r.d),day=d3.timeFormat("%Y-%m-%d")(last),today=rows.filter(r=>d3.timeFormat("%Y-%m-%d")(r.d)===day);
+ const t0=parse(day+" 09:00"),t1=new Date(+parse(day+" 23:59")+60000);
  const times=[...new Set(today.map(r=>r.t))];
- document.getElementById("c5note").textContent=`${day} · 수집 ${times.length}회 (${d3.timeFormat("%H:%M")(d3.min(today,r=>r.d))}~${d3.timeFormat("%H:%M")(last)}) · 자동 갱신 5분`;
- AREAS.forEach(a=>{const pts=today.filter(r=>r.area===a).sort((p,q)=>p.d-q.d);if(!pts.length)return;
-  const hot=a==="가로수길",col=hot?"#e07a1f":"#1d5fd1",w=320,h=150,m={top:22,right:12,bottom:22,left:44};
-  const x=d3.scaleTime([t0,t1],[m.left,w-m.right]),yMax=d3.max(pts,r=>r.max)*1.15,y=d3.scaleLinear([0,yMax],[h-m.bottom,m.top]);
-  const wrap=d3.select(el).append("div");
-  wrap.append("div").style("font-size","13px").style("font-weight",hot?700:600).text(a+(hot?" (후보 위치)":""));
-  const svg=wrap.append("svg").attr("viewBox",[0,0,w,h]).attr("width","100%").style("height","auto");
-  svg.append("g").attr("transform",`translate(0,${h-m.bottom})`).call(d3.axisBottom(x).ticks(d3.timeHour.every(3)).tickFormat(d3.timeFormat("%H시")).tickSize(-(h-m.top-m.bottom))).call(g=>g.select(".domain").remove()).call(g=>g.selectAll(".tick line").attr("stroke","#e5e1da")).call(g=>g.selectAll("text").attr("fill","#6b7280").attr("font-size",10));
-  svg.append("g").attr("transform",`translate(${m.left},0)`).call(d3.axisLeft(y).ticks(3).tickFormat(d3.format("~s"))).call(g=>g.select(".domain").remove()).call(g=>g.selectAll("text").attr("fill","#6b7280").attr("font-size",10)).call(g=>g.selectAll(".tick line").remove());
-  svg.append("path").datum(pts).attr("fill",col).attr("fill-opacity",.15).attr("d",d3.area().x(r=>x(r.d)).y0(r=>y(r.min)).y1(r=>y(r.max)));
-  svg.append("path").datum(pts).attr("fill","none").attr("stroke",col).attr("stroke-width",2).attr("d",d3.line().x(r=>x(r.d)).y(r=>y((r.min+r.max)/2)));
-  svg.append("g").selectAll("circle").data(pts).join("circle").attr("cx",r=>x(r.d)).attr("cy",r=>y((r.min+r.max)/2)).attr("r",4).attr("fill",col).attr("stroke","#fff").append("title").text(r=>`${r.t} ${d3.format(",")(r.min)}~${d3.format(",")(r.max)}명`);
-  const lp=pts[pts.length-1];svg.append("text").attr("x",x(lp.d)).attr("y",y((lp.min+lp.max)/2)-9).attr("text-anchor","end").attr("font-size",10).attr("fill","#1f2328").text(d3.format(",")((lp.min+lp.max)/2));
- });}
-async function refreshTime(){let log=SEEDLOG;try{const r=await fetch("density_log.json?"+Date.now(),{cache:"no-store"});if(r.ok)log=await r.json()}catch(e){}drawTime(log)}
-refreshTime();setInterval(refreshTime,300000);
+ document.getElementById("c5note").textContent=`${day}, ${d3.timeFormat("%H:%M")(d3.min(today,r=>r.d))}부터 ${d3.timeFormat("%H:%M")(last)}까지 ${times.length}번 조회한 값이에요.`;
+ const parts=AREAS.map(a=>[a,today.filter(r=>r.area===a).sort((p,q)=>p.d-q.d)]).filter(p=>p[1].length).map(([a,pts])=>{const div=document.createElement("div");el.append(div);return[a,pts,div]});
+ parts.forEach(([a,pts,div])=>{
+  const hot=a==="가로수길",c=hot?"hi":"base",w=width(div),h=170,m={top:22,right:18,bottom:24,left:36};
+  const x=d3.scaleTime([t0,t1],[m.left,w-m.right]),y=d3.scaleLinear([0,d3.max(pts,r=>r.max)*1.15],[h-m.bottom,m.top]),mid=r=>(r.min+r.max)/2;
+  div.innerHTML=`<h3>${a}${hot?" (후보 위치)":""}</h3>`;
+  const svg=newSvg(div,w,h,a+" 추정 인구: "+pts.map(r=>r.t.slice(11)+" "+f(mid(r))+"명").join(", "));
+  svg.append("g").attr("class","ax").attr("transform",`translate(0,${h-m.bottom})`).call(d3.axisBottom(x).ticks(d3.timeHour.every(3)).tickFormat(d3.timeFormat("%H시")).tickSize(-(h-m.top-m.bottom))).call(g=>g.select(".domain").remove()).call(g=>g.selectAll("text").attr("y",8));
+  svg.append("g").attr("class","ax").attr("transform",`translate(${m.left},0)`).call(d3.axisLeft(y).ticks(3).tickFormat(d3.format("~s"))).call(g=>g.select(".domain").remove()).call(g=>g.selectAll(".tick line").remove());
+  svg.append("path").datum(pts).attr("class","a-"+c).attr("d",d3.area().x(r=>x(r.d)).y0(r=>y(r.min)).y1(r=>y(r.max)));
+  svg.append("path").datum(pts).attr("class","l-"+c).attr("d",d3.line().x(r=>x(r.d)).y(r=>y(mid(r))));
+  svg.append("g").selectAll("circle").data(pts).join("circle").attr("class","c-"+c).attr("cx",r=>x(r.d)).attr("cy",r=>y(mid(r))).attr("r",4).append("title").text(r=>`${r.t} ${f(r.min)}~${f(r.max)}명`);
+  const lp=pts[pts.length-1];svg.append("text").attr("x",x(lp.d)+8).attr("y",y(mid(lp))).attr("dy","0.35em").attr("class",hot?"hi-t":null).text(f(mid(lp))+"명");
+ });
+}
+// 수집 기록 파일(density_log.json)은 내 컴퓨터에서 열 때만 있어서, 공개 페이지에서는 위의 두 시점 값을 씁니다.
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+let LOG=SEEDLOG;
+async function refreshTime(){if(LOCAL){try{const r=await fetch("density_log.json?"+Date.now(),{cache:"no-store"});if(r.ok)LOG=await r.json()}catch(e){}}drawTime(LOG)}
+drawBars();refreshTime();if(LOCAL)setInterval(refreshTime,300000);
+let lastW=innerWidth,timer;addEventListener("resize",()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(timer);timer=setTimeout(()=>{drawBars();drawTime(LOG)},150)});
 // leaflet
 const L_=window.L;let lm=null;
-if(L_){lm=L_.map("lmap").setView([B.reduce((a,b)=>a+b.lat,0)/B.length,B.reduce((a,b)=>a+b.lng,0)/B.length],16);
+if(L_){lm=L_.map("lmap").fitBounds(B.map(b=>[b.lat,b.lng]),{padding:[36,36],maxZoom:17});
  L_.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(lm);
- B.forEach(b=>L_.marker([b.lat,b.lng],{icon:L_.divIcon({className:"",html:`<div class="pin">${b.n}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}).addTo(lm).bindPopup(`<b>${b.n}. ${b.label}</b><br>신사동 ${b.jibun.replace("신사동 ","")}<br><a href="${kl(b)}" target="_blank" rel="noopener">카카오맵에서 열기</a>`));
-}else document.getElementById("lmap").innerHTML='<p style="padding:16px">지도 라이브러리를 불러오지 못했습니다(네트워크 확인). 아래 표의 카카오맵 링크를 사용하세요.</p>';
+ B.forEach(b=>L_.marker([b.lat,b.lng],{title:`${b.n}. ${b.label}`,icon:L_.divIcon({className:"",html:`<div class="pin">${b.n}</div>`,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(lm).bindPopup(`<b>${b.n}. ${b.label}</b><br>신사동 ${b.jibun.replace("신사동 ","")}<br><a href="${kl(b)}" target="_blank" rel="noopener">카카오맵에서 열기</a>`));
+}else document.getElementById("lmap").innerHTML='<p class="empty">지도를 불러오지 못했어요. 아래 표의 카카오맵 링크로 위치를 볼 수 있어요.</p>';
 // kakao sdk (optional)
 const msg=document.getElementById("msg"),key=document.getElementById("key");key.value=localStorage.getItem("kakaoJsKey")||"";
 let kInit=false;
-function showKakao(){const k=key.value.trim();if(!k){msg.textContent="키를 입력하세요.";return}
+function showKakao(){const k=key.value.trim();if(!k){msg.textContent="카카오 JavaScript 키를 먼저 입력해 주세요.";return}
  localStorage.setItem("kakaoJsKey",k);
  const render=()=>kakao.maps.load(()=>{try{
   document.getElementById("lmap").style.display="none";const el=document.getElementById("kmap");el.style.display="block";
   const map=new kakao.maps.Map(el,{center:new kakao.maps.LatLng(B.reduce((a,b)=>a+b.lat,0)/B.length,B.reduce((a,b)=>a+b.lng,0)/B.length),level:3});
   B.forEach(b=>{const pos=new kakao.maps.LatLng(b.lat,b.lng);
    new kakao.maps.CustomOverlay({map,position:pos,yAnchor:0.5,content:`<div class="pin" title="${b.label}">${b.n}</div>`});});
-  kInit=true;msg.textContent="카카오맵 표시 중";
- }catch(e){msg.textContent="카카오맵 초기화 실패: 키와 등록된 도메인을 확인하세요."}});
+  kInit=true;msg.textContent="카카오맵으로 보고 있어요.";
+ }catch(e){msg.textContent="카카오맵을 열지 못했어요. 키와 등록한 도메인을 확인해 주세요."}});
  if(window.kakao&&window.kakao.maps){render();return}
  const s=document.createElement("script");s.src="https://dapi.kakao.com/v2/maps/sdk.js?appkey="+encodeURIComponent(k)+"&autoload=false";
- s.onload=render;s.onerror=()=>{msg.textContent="카카오 SDK 로드 실패: 키, 등록 도메인, 네트워크를 확인하세요."};document.head.appendChild(s);}
+ s.onload=render;s.onerror=()=>{msg.textContent="카카오맵을 불러오지 못했어요. 키, 등록한 도메인, 네트워크를 확인해 주세요."};document.head.appendChild(s);}
 document.getElementById("bk").onclick=showKakao;
 document.getElementById("bl").onclick=()=>{document.getElementById("kmap").style.display="none";document.getElementById("lmap").style.display="block";if(lm)lm.invalidateSize();msg.textContent=""};
 
 // 저장된 키가 있으면 카카오맵 자동 표시
 if(key.value.trim())showKakao();
-</script></main></body></html>
+</script>
+</body>
+</html>

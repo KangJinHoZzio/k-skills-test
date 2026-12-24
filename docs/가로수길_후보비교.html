@@ -1,53 +1,83 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>가로수길 후보 5곳 비교 (월 임대료·이동인구·교통)</title>
-<style>
-:root{--bg:#faf9f7;--card:#fff;--ink:#1f2328;--mute:#6b7280;--line:#e5e1da;--acc:#1d5fd1;--ok:#e8f3ea;--warn:#fff6e0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
-main{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
-h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 10px}
-.sub{color:var(--mute);margin:0 0 18px}
-.notice{background:var(--warn);border:1px solid #ecd9a0;border-radius:8px;padding:10px 14px;margin:14px 0}
-.ctrl{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:12px 0}
-.ctrl label{color:var(--mute);font-size:13px}
-input[type=number]{width:84px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;text-align:right;background:#fff}
-.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;min-width:900px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-thead th{background:#f3f1ec;font-size:13px;white-space:nowrap}
-thead th.g{text-align:center;border-bottom:1px solid var(--line)}
-tbody tr:last-child td{border-bottom:0}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-.name{font-weight:600}.tiny{color:var(--mute);font-size:12px}
-.best{background:var(--ok)}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:12px;color:var(--mute);margin:1px 2px 1px 0;background:#fff}
-.empty{color:#b45309}
-ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
-</style></head><body><main>
-<h1>가로수길 후보 5곳 비교</h1>
-<p class="sub">월 임대료 · 이동인구 · 교통 편의성 · 기준 10평 · 작성일 2026-12-21</p>
-<div class="notice"><b>임대료는 비어 있습니다.</b> 국토부 상업용 실거래(504 타임아웃)와 당근부동산(조회 차단)을 모두 가져오지 못했습니다.
-중개사·포털에서 확인한 보증금·월세·관리비(만원)를 아래 표에 입력하면 월 환산 비용과 평당 비용이 자동 계산됩니다. 입력값은 이 브라우저에만 저장됩니다.</div>
-<div class="ctrl">
-<label>보증금 연 환산율 <input id="rate" type="number" step="0.5" value="5"> %</label>
-<label>면적 <input id="py" type="number" step="1" value="10"> 평</label>
-<span class="tiny">월 환산 비용 = 월세 + 관리비 + 보증금 × 환산율 ÷ 12 (환산율은 가정값, 직접 조정)</span>
-</div>
-<h2>비교표</h2>
-<div class="wrap"><table id="t"><thead>
-<tr><th rowspan="2">후보 건물</th><th colspan="5" class="g">월 임대료 (직접 입력, 만원)</th><th colspan="2" class="g">이동인구</th><th colspan="4" class="g">교통 편의성</th><th colspan="4" class="g">건축물대장 (세움터 열람 후 입력)</th></tr>
-<tr><th class="num">보증금</th><th class="num">월세</th><th class="num">관리비</th><th class="num">월 환산 비용</th><th class="num">평당</th>
-<th>유동인구(핫스팟)</th><th class="num">신사동 아트 점포</th>
-<th>가장 가까운 역</th><th class="num">직선거리</th><th class="num">도보 추정</th><th class="num">1km 내 역(노선별)</th><th>주용도</th><th class="num">연면적(㎡)</th><th class="num">해당 호실 면적(평)</th><th>위반건축물</th></tr></thead><tbody></tbody></table></div>
-<h2>읽는 방법과 한계</h2>
-<ul>
-<li><b>이동인구</b>: 서울시 실시간 도시데이터의 <b>가로수길 핫스팟 단위</b> 값(2026-12-21 15:55 기준, 28,000~30,000명, 혼잡도 보통)입니다. 건물별로 나뉘지 않아 다섯 곳이 같은 값입니다. 건물 간 차이는 직접 현장에서 시간대별로 확인해야 합니다.</li>
-<li><b>교통</b>: 건물 좌표에서 카카오 로컬 API(지하철역 카테고리)로 구한 직선거리입니다. 도보 시간은 직선거리 × 1.3 ÷ 분당 80m로 추정한 값이라 실제와 다릅니다. 버스와 주차는 포함하지 않았습니다.</li>
-<li><b>신사동 아트 점포</b>: 상가업소 데이터에서 상호에 갤러리·화랑·화방·미술이 들어간 점포의 <b>신사동 전체</b> 수입니다. 건물별 값이 아니라 참고용 배경 정보입니다.</li>
-<li><b>건축물대장</b>: 조회 API(`building-register-search`)가 응답하지 않아 비워 두었습니다. 세움터에서 열람한 주용도·연면적·호실 면적·위반건축물 표기를 입력하세요. 표제부는 건물 전체 정보라 <b>호실별 면적은 전유부</b>에서 보셔야 합니다.</li>
-<li>입점 점포가 있다는 것은 임대 공실을 뜻하지 않습니다. 각 건물의 공실과 용도는 확인이 필요합니다(`building-register-search`).</li>
-</ul>
-<p class="tiny">출처: 서울 실시간 도시데이터(seoul-density), 소상공인시장진흥공단 상가업소 정보(store-longevity-radar), Kakao Local API(kakao-map).</p>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>임대료·대장 입력표 · 나들목</title>
+<meta name="description" content="가로수길 후보 5곳의 임대료와 건축물대장 정보를 입력해 월 비용을 비교하는 표예요.">
+<meta property="og:title" content="임대료·대장 입력표 · 나들목">
+<meta property="og:description" content="가로수길 후보 5곳의 임대료와 건축물대장 정보를 입력해 월 비용을 비교하는 표예요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1A283C">
+<link rel="icon" href="../assets/images/logo-mark.svg">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=20261224">
+<link rel="stylesheet" href="../assets/css/base.css?v=20261224">
+<link rel="stylesheet" href="../assets/css/page.css?v=20261224">
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="demo-flag">2026-12-21에 조사한 자료예요. 월 임대료와 건축물대장은 미확인이에요.</div>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="나들목 팝업스토어 홈"><img src="../assets/images/logo-mark.svg" alt="" width="30" height="30">나들목</a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="../index.html#about" data-nav="about">소개</a>
+      <a href="../index.html#program" data-nav="program">프로그램</a>
+      <a href="../index.html#place" data-nav="place">오시는 길</a>
+      <a href="../docs/%EA%B0%80%EB%A1%9C%EC%88%98%EA%B8%B8_5%EA%B3%B3_%EB%B9%84%EA%B5%90_%EC%A7%80%EB%8F%84%EC%B0%A8%ED%8A%B8.html" data-nav="cmp">비교표·지도·차트</a>
+      <a href="../docs/%EA%B0%80%EB%A1%9C%EC%88%98%EA%B8%B8_%ED%9B%84%EB%B3%B4%EB%B9%84%EA%B5%90.html" data-nav="sheet" class="on" aria-current="page">임대료·대장 입력표</a>
+    </nav>
+    <div class="top-right"><a class="btn sm" href="../index.html#join">소식 보기</a></div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+<h1 class="page-title">임대료·대장 입력표</h1>
+<p class="muted">가로수길 후보 5곳의 월 임대료, 이동인구, 교통을 10평 기준으로 비교해요. 작성일 2026-12-21</p>
+<div class="notice"><b>임대료는 비어 있어요.</b> 국토부 상업용 실거래와 당근부동산 자료를 모두 가져오지 못했어요. 중개사나 포털에서 확인한 보증금, 월세, 관리비(만원)를 아래 표에 입력하면 월 환산 비용과 평당 비용이 자동으로 계산돼요. 입력한 값은 이 브라우저에만 저장돼요.</div>
+
+<section class="section">
+  <h2>계산 기준</h2>
+  <div class="card pad">
+    <div class="fields">
+      <div><label class="f" for="rate">보증금 연 환산율 (%)</label><input class="in" id="rate" type="number" inputmode="decimal" step="0.5" value="5"></div>
+      <div><label class="f" for="py">면적 (평)</label><input class="in" id="py" type="number" inputmode="numeric" step="1" value="10"></div>
+    </div>
+    <p class="note">월 환산 비용 = 월세 + 관리비 + 보증금 × 환산율 ÷ 12. 환산율은 가정한 값이라 직접 바꿀 수 있어요.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>비교표</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="임대료와 건축물대장 입력표, 옆으로 넘겨 볼 수 있어요"><table class="t sheet-in" id="t"><thead>
+  <tr><th rowspan="2">후보 건물</th><th colspan="5" class="g">월 임대료 (직접 입력, 만원)</th><th colspan="2" class="g">이동인구</th><th colspan="4" class="g">교통 편의성</th><th colspan="4" class="g">건축물대장 (세움터에서 보고 입력)</th></tr>
+  <tr><th class="num">보증금</th><th class="num">월세</th><th class="num">관리비</th><th class="num">월 환산 비용</th><th class="num">평당</th>
+  <th>유동인구(핫스팟)</th><th class="num">신사동 아트 점포</th>
+  <th>가장 가까운 역</th><th class="num">직선거리</th><th class="num">도보 추정</th><th class="num">1km 내 역(노선별)</th><th>주용도</th><th class="num">연면적(㎡)</th><th class="num">해당 호실 면적(평)</th><th>위반건축물</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">두 곳 이상 월세를 입력하면 월 환산 비용이 가장 낮은 곳을 초록색으로 표시해요.</p>
+</section>
+
+<section class="section">
+  <h2>읽는 방법과 한계</h2>
+  <div class="card pad"><ul class="plain">
+  <li><b>이동인구</b>: 서울시 실시간 도시데이터의 <b>가로수길 핫스팟 단위</b> 값(2026-12-21 15:55 기준, 28,000~30,000명, 혼잡도 보통)이에요. 건물별로 나뉘지 않아 다섯 곳이 같은 값이에요. 건물 간 차이는 현장에서 시간대별로 직접 확인해야 해요.</li>
+  <li><b>교통</b>: 건물 좌표에서 카카오 로컬 API(지하철역 카테고리)로 구한 직선거리예요. 도보 시간은 직선거리 × 1.3 ÷ 분당 80m로 추정한 값이라 실제와 달라요. 버스와 주차는 넣지 않았어요.</li>
+  <li><b>신사동 아트 점포</b>: 상가업소 자료에서 상호에 갤러리·화랑·화방·미술이 들어간 점포의 <b>신사동 전체</b> 수예요. 건물별 값이 아니라 참고용 배경 정보예요.</li>
+  <li><b>건축물대장</b>: 조회 서버가 응답하지 않아 비워 두었어요. 세움터에서 본 주용도, 연면적, 호실 면적, 위반건축물 표기를 입력해 주세요. 표제부는 건물 전체 정보라 <b>호실별 면적은 전유부</b>에서 봐야 해요.</li>
+  <li>입점 점포가 있다고 해서 임대 공실이 있다는 뜻은 아니에요. 각 건물의 공실과 용도는 확인이 필요해요.</li>
+  </ul></div>
+  <p class="note">출처: 서울 실시간 도시데이터, 소상공인시장진흥공단 상가업소 정보, Kakao Local API</p>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap foot-top"><b class="foot-brand">나들목 팝업스토어</b><span>일정과 장소는 확정 전이라 바뀔 수 있어요.</span></div></footer>
+<nav class="bottomtab" aria-label="하단 메뉴">
+  <a href="../index.html#about" data-nav="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fl" d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1V19c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z"/><path d="M12 6.5V20"/></svg>소개</a>
+  <a href="../index.html#program" data-nav="program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="fl" x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>프로그램</a>
+  <a href="../index.html#place" data-nav="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="fl" d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>오시는 길</a>
+  <a href="../docs/%EA%B0%80%EB%A1%9C%EC%88%98%EA%B8%B8_5%EA%B3%B3_%EB%B9%84%EA%B5%90_%EC%A7%80%EB%8F%84%EC%B0%A8%ED%8A%B8.html" data-nav="cmp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path class="fl" d="M6 20v-7h3v7M11 20V5h3v15M16 20V10h3v10"/></svg>비교 자료</a>
+  <a href="../docs/%EA%B0%80%EB%A1%9C%EC%88%98%EA%B8%B8_%ED%9B%84%EB%B3%B4%EB%B9%84%EA%B5%90.html" data-nav="sheet" class="on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="fl" x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg>입력표</a>
+</nav>
 <script>
 const D=[{"label": "가로수길 73", "jibun": "신사동 532-3", "zone": "가로수길 본 도로", "tenant": "예화랑, 예화랑주 (예술품 소매)", "stations": [["압구정역 3호선", 685], ["신사역 3호선", 735], ["신사역 신분당선", 790], ["학동역 7호선", 1276], ["논현역 7호선", 1297]]}, {"label": "가로수길 55", "jibun": "신사동 533-13", "zone": "가로수길 본 도로", "tenant": "엠갤러리 (의류 소매)", "stations": [["신사역 3호선", 619], ["신사역 신분당선", 680], ["압구정역 3호선", 743], ["학동역 7호선", 1158], ["논현역 7호선", 1169]]}, {"label": "논현로159길 66", "jibun": "신사동 546-9", "zone": "이면(세로수길 일대)", "tenant": "갤러리에이엠 (문구·회화용품 등)", "stations": [["신사역 3호선", 623], ["신사역 신분당선", 687], ["압구정역 3호선", 723], ["학동역 7호선", 1118], ["논현역 7호선", 1160]]}, {"label": "도산대로17길 31", "jibun": "신사동 544-21", "zone": "이면(세로수길 일대)", "tenant": "8883아트스튜디오 (예술품 소매)", "stations": [["신사역 3호선", 578], ["신사역 신분당선", 649], ["압구정역 3호선", 753], ["학동역 7호선", 993], ["논현역 7호선", 1077]]}, {"label": "도산대로25길 27", "jibun": "신사동 557-18", "zone": "이면(도산대로 쪽)", "tenant": "찬아트컴퍼니 (예술품 소매)", "stations": [["압구정역 3호선", 591], ["신사역 3호선", 780], ["신사역 신분당선", 856], ["학동역 7호선", 911], ["논현역 7호선", 1211]]}];
 const KEY="garosu5_v1";
@@ -58,24 +88,25 @@ D.forEach((b,i)=>{
  const s=b.stations,n=s[0];
  const cnt=s.filter(x=>x[1]<=1000).length;
  const tr=document.createElement("tr");tr.dataset.i=i;
- tr.innerHTML=`<td><div class="name">${b.label}</div><div class="tiny">신사동 ${b.jibun.replace("신사동 ","")} · ${b.zone}</div><div class="tiny">${b.tenant}</div></td>
- <td class="num"><input type="number" data-k="dep" min="0"></td>
- <td class="num"><input type="number" data-k="rent" min="0"></td>
- <td class="num"><input type="number" data-k="mgmt" min="0"></td>
- <td class="num mt empty">입력 필요</td><td class="num pp empty">-</td>
- <td>28,000~30,000명<br><span class="tiny">보통 · 핫스팟 공통값</span></td>
- <td class="num">35곳<br><span class="tiny">신사동 전체</span></td>
- <td><b>${n[0]}</b><div>${s.slice(1,3).map(x=>`<span class="pill">${x[0]} ${x[1]}m</span>`).join("")}</div></td>
+ tr.innerHTML=`<td><b>${b.label}</b> <span class="badge green low" hidden>월 비용 최저</span><div class="sub-line">신사동 ${b.jibun.replace("신사동 ","")} · ${b.zone}</div><div class="sub-line">${b.tenant}</div></td>
+ <td class="num"><input class="in num" type="number" inputmode="decimal" data-k="dep" min="0" aria-label="${b.label} 보증금(만원)"></td>
+ <td class="num"><input class="in num" type="number" inputmode="decimal" data-k="rent" min="0" aria-label="${b.label} 월세(만원)"></td>
+ <td class="num"><input class="in num" type="number" inputmode="decimal" data-k="mgmt" min="0" aria-label="${b.label} 관리비(만원)"></td>
+ <td class="num mt muted">입력 필요</td><td class="num pp muted">-</td>
+ <td class="nw">28,000~30,000명<div class="sub-line">보통 · 핫스팟 공통값</div></td>
+ <td class="num">35곳<div class="sub-line">신사동 전체</div></td>
+ <td class="nw"><b>${n[0]}</b>${s.slice(1,3).map(x=>`<div class="sub-line nw">${x[0]} ${x[1]}m</div>`).join("")}</td>
  <td class="num dist">${n[1]}m</td><td class="num">약 ${walk(n[1])}분</td><td class="num">${cnt}개</td>
- <td><input type="text" data-k="use" placeholder="예: 제2종근린생활시설" style="width:150px;text-align:left"><div class="ck tiny"></div></td>
- <td class="num"><input type="number" data-k="tot" min="0"></td>
- <td class="num"><input type="number" data-k="unit" min="0" step="0.5"><div class="ck2 tiny"></div></td>
- <td><select data-k="viol"><option value="">미확인</option><option>해당 없음</option><option>위반 표기</option></select><div class="tiny"><a href="https://www.eais.go.kr" target="_blank" rel="noopener">세움터</a> · ${b.jibun}</div></td>`;
+ <td><input class="in text" type="text" data-k="use" placeholder="예: 제2종근린생활시설" aria-label="${b.label} 주용도"><div class="ck"></div></td>
+ <td class="num"><input class="in num" type="number" inputmode="decimal" data-k="tot" min="0" aria-label="${b.label} 연면적(㎡)"></td>
+ <td class="num"><input class="in num" type="number" inputmode="decimal" data-k="unit" min="0" step="0.5" aria-label="${b.label} 해당 호실 면적(평)"><div class="ck2"></div></td>
+ <td><select class="in" data-k="viol" aria-label="${b.label} 위반건축물"><option value="">미확인</option><option>해당 없음</option><option>위반 표기</option></select><div class="sub-line"><a class="txt-link" href="https://www.eais.go.kr" target="_blank" rel="noopener">세움터 열기</a></div></td>`;
  tb.appendChild(tr);
  tr.querySelectorAll("input,select").forEach(el=>{el.value=(saved[i]||{})[el.dataset.k]??"";el.addEventListener("input",calc);el.addEventListener("change",calc)});
 });
 document.getElementById("rate").addEventListener("input",calc);document.getElementById("py").addEventListener("input",calc);
 const f=n=>n.toLocaleString("ko-KR",{maximumFractionDigits:1});
+const tag=(t,ok)=>`<span class="badge${ok?" green":""}">${t}</span>`;
 function calc(){
  const rate=+document.getElementById("rate").value||0,py=+document.getElementById("py").value||1;
  const sv={},vals=[];
@@ -83,16 +114,18 @@ function calc(){
   const g=k=>tr.querySelector(`[data-k=${k}]`).value;
   sv[tr.dataset.i]={};tr.querySelectorAll("[data-k]").forEach(e=>sv[tr.dataset.i][e.dataset.k]=e.value);
   const use=g("use").trim(),unit=g("unit"),ck=tr.querySelector(".ck"),ck2=tr.querySelector(".ck2");
-  ck.textContent=use===""?"":(/근린생활/.test(use)?"✓ 근린생활시설":"⚠ 용도 확인 필요");
-  ck2.textContent=unit===""?"":(+unit>=py?"✓ "+py+"평 이상":"⚠ "+py+"평 미만");
-  const mt=tr.querySelector(".mt"),pp=tr.querySelector(".pp");tr.classList.remove("best");
-  if(g("rent")===""){mt.textContent="입력 필요";mt.className="num mt empty";pp.textContent="-";pp.className="num pp empty";return}
+  ck.innerHTML=use===""?"":(/근린생활/.test(use)?tag("근린생활시설",1):tag("용도 확인 필요",0));
+  ck2.innerHTML=unit===""?"":(+unit>=py?tag(py+"평 이상",1):tag(py+"평 미만",0));
+  const mt=tr.querySelector(".mt"),pp=tr.querySelector(".pp");tr.classList.remove("best");tr.querySelector(".low").hidden=true;
+  if(g("rent")===""){mt.textContent="입력 필요";mt.className="num mt muted";pp.textContent="-";pp.className="num pp muted";return}
   const v=(+g("rent"))+(+g("mgmt")||0)+(+g("dep")||0)*rate/100/12;
   mt.className="num mt";pp.className="num pp";mt.textContent=f(v)+"만";pp.textContent=f(v/py)+"만/평";
   vals.push([v,tr]);
  });
- if(vals.length>1){vals.sort((a,b)=>a[0]-b[0]);vals[0][1].classList.add("best")}
+ if(vals.length>1){vals.sort((a,b)=>a[0]-b[0]);vals[0][1].classList.add("best");vals[0][1].querySelector(".low").hidden=false}
  localStorage.setItem(KEY,JSON.stringify(sv));
 }
 calc();
-</script></main></body></html>
+</script>
+</body>
+</html>
